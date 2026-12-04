@@ -23,7 +23,7 @@ func NewPostRepository(db *pgxpool.Pool) *PostRepository {
 
 // Update changes an owner's post in posts while preventing edits to another user's post.
 func (repository *PostRepository) Update(ctx context.Context, post Post) error {
-	// TODO: Update title, body, and updated_at in posts for a post owned by post.UserID
+	// DONE: Update title, body, and updated_at in posts for a post owned by post.UserID
 	// using parameterized prepared statements; report a missing post.
 	const query = `
 		UPDATE posts SET title = $1, body = $2, updated_at = now() WHERE id = $3 AND user_id = $4
@@ -42,7 +42,7 @@ func (repository *PostRepository) Update(ctx context.Context, post Post) error {
 
 // Delete removes an owner's post from posts and reports whether it existed and belonged to them.
 func (repository *PostRepository) Delete(ctx context.Context, id, userID string) (bool, error) {
-	// TODO: Delete from posts only when userID owns the post using parameterized prepared statements;
+	// DONE: Delete from posts only when userID owns the post using parameterized prepared statements;
 	// return whether a row was deleted.
 	const query = `
 		DELETE FROM posts WHERE id = $1 AND user_id = $2

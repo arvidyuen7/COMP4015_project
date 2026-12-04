@@ -141,7 +141,7 @@ func (handler *PostsHandler) Edit(c *gin.Context) {
 
 // Delete handles a post deletion request and tells the user the outcome.
 func (handler *PostsHandler) Delete(c *gin.Context) {
-	// TODO: Delete the current user's post, handle a missing post, invalidate the cache, and redirect with feedback (e.g. "Post Deleted" to let the user know).
+	// DONE: Delete the current user's post, handle a missing post, invalidate the cache, and redirect with feedback (e.g. "Post Deleted" to let the user know).
 	r := c.Request
 	id := c.Param("id")
 
@@ -193,7 +193,7 @@ func (handler *PostsHandler) Delete(c *gin.Context) {
 
 // Update handles an edit form submission so an owner can change their post.
 func (handler *PostsHandler) Update(c *gin.Context) {
-	// TODO: Validate the form, update the post, invalidate the cache, and redirect with feedback (e.g. "Post Updated").
+	// DONE: Validate the form, update the post, invalidate the cache, and redirect with feedback (e.g. "Post Updated").
 	r := c.Request
 	id := c.Param("id")
 
@@ -274,7 +274,7 @@ func (handler *PostsHandler) Index(c *gin.Context) {
 	var postList []posts.Post
 	var err error
 	if search == "" {
-		postList, err = handler.posts.All(r.Context())
+		postList, err = handler.listing.All(r.Context())
 	} else {
 		postList, err = handler.posts.Search(r.Context(), search)
 	}

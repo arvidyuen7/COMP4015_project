@@ -16,7 +16,7 @@ import (
 
 // UpdateUsername handles the account form submission for changing the user's public display name.
 func (h *AuthHandler) UpdateUsername(c *gin.Context) {
-	// TODO: Parse the username, call the service, then flash validation errors or success and redirect.
+	// DONE: Parse the username, call the service, then flash validation errors or success and redirect.
 	r := c.Request
 
 	if err := r.ParseForm(); err != nil {
@@ -60,7 +60,7 @@ func (h *AuthHandler) UpdateUsername(c *gin.Context) {
 
 // Deactivate handles an account closure request and signs the user out.
 func (h *AuthHandler) Deactivate(c *gin.Context) {
-	// TODO: Deactivate the current user through the service, destroy the session (which will log the user out), and redirect.
+	// DONE: Deactivate the current user through the service, destroy the session (which will log the user out), and redirect.
 	r := c.Request
 
 	err := h.service.Deactivate(r.Context(), auth.CurrentUser(r.Context()))
@@ -86,7 +86,7 @@ func (h *AuthHandler) Deactivate(c *gin.Context) {
 
 // RequestVerification handles the user's request for an email verification link.
 func (h *AuthHandler) RequestVerification(c *gin.Context) {
-	// TODO: Request a verification email for the current user, flash the result, and redirect.
+	// DONE: Request a verification email for the current user, flash the result, and redirect.
 	r := c.Request
 
 	user := auth.CurrentUser(r.Context())
@@ -112,7 +112,7 @@ func (h *AuthHandler) ShowVerification(c *gin.Context) {
 
 // VerifyEmail handles confirmation of an email link and directs the user to the result page.
 func (h *AuthHandler) VerifyEmail(c *gin.Context) {
-	// TODO: Pass the URL token to the service, then flash the result and redirect to the result page.
+	// DONE: Pass the URL token to the service, then flash the result and redirect to the result page.
 	r := c.Request
 	token := c.Param("token")
 

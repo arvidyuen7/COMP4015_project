@@ -28,7 +28,7 @@ func (s *Service) verificationRequest(user users.User) (users.TokenRequest, erro
 
 // RequestVerification prepares an email link so the user can prove ownership of their email address.
 func (s *Service) RequestVerification(ctx context.Context, user users.User) error {
-	// TODO: For an unverified user, call s.verificationRequest to generate a token and email.
+	// DONE: For an unverified user, call s.verificationRequest to generate a token and email.
 	// Pass the result to s.users.SaveVerification to store the token hash and expiration in email_verifications
 	// and queue the email in jobs.
 	if user.EmailVerifiedAt != nil {
@@ -46,7 +46,7 @@ func (s *Service) RequestVerification(ctx context.Context, user users.User) erro
 
 // VerifyEmail confirms email ownership using the token from a verification link.
 func (s *Service) VerifyEmail(ctx context.Context, token string) error {
-	// TODO: Validate and hash the token, then ask the repository to consume it from email_verifications
+	// DONE: Validate and hash the token, then ask the repository to consume it from email_verifications
 	// and set email_verified_at in users.
 	if !ValidToken(token) {
 		return users.ErrInvalidVerification
@@ -57,7 +57,7 @@ func (s *Service) VerifyEmail(ctx context.Context, token string) error {
 
 // UpdateUsername applies the username rules before changing the user's public display name.
 func (s *Service) UpdateUsername(ctx context.Context, user users.User, username string) error {
-	// TODO: Validate the username, then ask the repository to update it in users for the current user.
+	// DONE: Validate the username, then ask the repository to update it in users for the current user.
 	username = strings.TrimSpace(username)
 
 	validation := validateUsername(username)
@@ -73,7 +73,7 @@ func (s *Service) UpdateUsername(ctx context.Context, user users.User, username 
 
 // Deactivate closes the user's account while retaining their posts.
 func (s *Service) Deactivate(ctx context.Context, user users.User) error {
-	// TODO: Ask the repository to set deleted_at in users for the current user.
+	// DONE: Ask the repository to set deleted_at in users for the current user.
 
 	return s.users.Deactivate(ctx, user.ID)
 }
