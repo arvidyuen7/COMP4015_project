@@ -63,6 +63,15 @@ func (h *AuthHandler) Deactivate(c *gin.Context) {
 	// DONE: Deactivate the current user through the service, destroy the session (which will log the user out), and redirect.
 	r := c.Request
 
+	if err := r.ParseForm(); err != nil {
+		session.AddFlash(r.Context(), h.sessions, session.Flash{
+			Message: "Unable to read the form. Please try again.",
+		})
+
+		c.Redirect(http.StatusSeeOther, "/account")
+		return
+	}
+
 	err := h.service.Deactivate(r.Context(), auth.CurrentUser(r.Context()))
 
 	if err != nil {

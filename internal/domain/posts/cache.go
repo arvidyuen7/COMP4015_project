@@ -3,6 +3,7 @@ package posts
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"time"
 )
 
@@ -44,6 +45,7 @@ func (cache *ListingCache) All(ctx context.Context) ([]Post, error) {
 	}
 	// If cache found
 	if found {
+		fmt.Println("CACHE HIT")
 		// Create a slice
 		var posts []Post
 		// Decode
@@ -54,6 +56,7 @@ func (cache *ListingCache) All(ctx context.Context) ([]Post, error) {
 		return posts, nil
 	}
 	// If cache not found, load from database
+	fmt.Println("CACHE MISS")
 	posts, err := cache.repository.All(ctx)
 	if err != nil {
 		return nil, err
